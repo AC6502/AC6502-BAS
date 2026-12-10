@@ -1,4 +1,4 @@
-6502-BAS
+AC6502-BAS
 ========
 
 BASIC program listings for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems.
@@ -23,8 +23,8 @@ directory next to a thirty-line listing.
 
 The same idea in the other two languages:
 
-- [6502-ASM](https://github.com/AC6502/AC6502-ASM) — assembly programs
-- [6502-C](https://github.com/AC6502/AC6502-C) — C programs, built with cc65
+- [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) — assembly programs
+- [AC6502-C](https://github.com/AC6502/AC6502-C) — C programs, built with cc65
 
 Those two are also where a listing goes when the interpreter turns out to be
 too slow for it, and neither starts from an empty directory. There are three
@@ -32,9 +32,9 @@ templates for that:
 
 | Template | What it makes |
 |---|---|
-| [6502-PRG](https://github.com/AC6502/AC6502-PRG) | A `.prg` — a program in RAM, loaded and started from BASIC with `RUN` |
-| [6502-CRT](https://github.com/AC6502/AC6502-CRT) | A `.crt` — a cartridge ROM, or a banked Flash Cart |
-| [6502-BIN](https://github.com/AC6502/AC6502-BIN) | A `.bin` — raw machine code with no BASIC stub, entered at `$0800` |
+| [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) | A `.prg` — a program in RAM, loaded and started from BASIC with `RUN` |
+| [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) | A `.crt` — a cartridge ROM, or a banked Flash Cart |
+| [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) | A `.bin` — raw machine code with no BASIC stub, entered at `$0800` |
 
 ## Building Programs
 
@@ -125,12 +125,12 @@ on the documentation site.
 
 ## Related
 
-- [6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
-- [6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the BASIC dialect these listings are written in
+- [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
+- [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the BASIC dialect these listings are written in
 - [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — run a listing without hardware (`make run`)
-- [6502-ASM](https://github.com/AC6502/AC6502-ASM) — the same kind of collection for assembly language
-- [6502-C](https://github.com/AC6502/AC6502-C) — the same kind of collection for C, built with cc65
-- [6502-PRG](https://github.com/AC6502/AC6502-PRG) / [6502-CRT](https://github.com/AC6502/AC6502-CRT) / [6502-BIN](https://github.com/AC6502/AC6502-BIN) — templates for starting a program, a cartridge or a raw binary
+- [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) — the same kind of collection for assembly language
+- [AC6502-C](https://github.com/AC6502/AC6502-C) — the same kind of collection for C, built with cc65
+- [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) / [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) / [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) — templates for starting a program, a cartridge or a raw binary
 - [bastok](https://github.com/AC6502/AC6502-BASTOK) / [cffs](https://github.com/AC6502/AC6502-CFFS) — the tools behind `make build` and `make cf`
 - [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site: the BASIC guide and the printable reference cards
 
