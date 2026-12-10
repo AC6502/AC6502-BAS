@@ -7,8 +7,8 @@ Each listing lives in its own directory as a `.txt` source file and can be
 tokenized into a `.prg` and packaged onto a CompactFlash disk image for the
 system's BASIC interpreter.
 
-> 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
-> The dialect these listings are written in is taught in [the BASIC guide](https://acwright.github.io/6502-DOCS/basic/).
+> 📖 **Guide:** [AC6502 Documentation](https://docs.ac6502.org/) — the user's and programmer's guide for the whole family.
+> The dialect these listings are written in is taught in [the BASIC guide](https://docs.ac6502.org/basic/).
 
 ## What this repository is for
 
@@ -66,7 +66,7 @@ For more information, see the [cffs project](https://github.com/AC6502/AC6502-CF
 
 #### 6502 CLI
 
-Installed via the [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) app's Settings → Command Line → Install. Required for the `make run` target.
+Installed via the [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) app's Settings → Command Line → Install. Required for the `make run` target.
 
 ### Available Targets
 
@@ -109,7 +109,7 @@ A listing here is a directory: the top-level Makefile picks up anything with a
 4. **Write the listing the way you would type it in** — line numbers, the
    dialect's own keywords, plain text. `bastok` tokenizes it, and anything it
    refuses is a line the interpreter would have refused too. The
-   [BASIC guide](https://acwright.github.io/6502-DOCS/basic/) is what the
+   [BASIC guide](https://docs.ac6502.org/basic/) is what the
    dialect actually is.
 5. **Write a README for the directory** — what the program does, where it came
    from if you did not write it, and anything it needs beyond a bare machine.
@@ -120,19 +120,19 @@ A listing here is a directory: the top-level Makefile picks up anything with a
 
 Then open a pull request. If the program turned into something with a life of
 its own while you were writing it, give it a repository of its own instead and
-[add it to the software list](https://acwright.github.io/6502-DOCS/software/)
+[add it to the software list](https://docs.ac6502.org/software/)
 on the documentation site.
 
 ## Related
 
 - [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
 - [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the BASIC dialect these listings are written in
-- [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — run a listing without hardware (`make run`)
+- [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) — run a listing without hardware (`make run`)
 - [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) — the same kind of collection for assembly language
 - [AC6502-C](https://github.com/AC6502/AC6502-C) — the same kind of collection for C, built with cc65
 - [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) / [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) / [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) — templates for starting a program, a cartridge or a raw binary
 - [bastok](https://github.com/AC6502/AC6502-BASTOK) / [cffs](https://github.com/AC6502/AC6502-CFFS) — the tools behind `make build` and `make cf`
-- [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site: the BASIC guide and the printable reference cards
+- [AC6502-DOCS](https://github.com/AC6502/AC6502-DOCS) — the documentation site: the BASIC guide and the printable reference cards
 
 ## License
 
