@@ -1,7 +1,7 @@
 6502-BAS
 ========
 
-BASIC program listings for the [AC6502](https://github.com/acwright/6502-ACE) family of computer systems.
+BASIC program listings for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems.
 
 Each listing lives in its own directory as a `.txt` source file and can be
 tokenized into a `.prg` and packaged onto a CompactFlash disk image for the
@@ -23,8 +23,8 @@ directory next to a thirty-line listing.
 
 The same idea in the other two languages:
 
-- [6502-ASM](https://github.com/acwright/6502-ASM) — assembly programs
-- [6502-C](https://github.com/acwright/6502-C) — C programs, built with cc65
+- [6502-ASM](https://github.com/AC6502/AC6502-ASM) — assembly programs
+- [6502-C](https://github.com/AC6502/AC6502-C) — C programs, built with cc65
 
 Those two are also where a listing goes when the interpreter turns out to be
 too slow for it, and neither starts from an empty directory. There are three
@@ -32,9 +32,9 @@ templates for that:
 
 | Template | What it makes |
 |---|---|
-| [6502-PRG](https://github.com/acwright/6502-PRG) | A `.prg` — a program in RAM, loaded and started from BASIC with `RUN` |
-| [6502-CRT](https://github.com/acwright/6502-CRT) | A `.crt` — a cartridge ROM, or a banked Flash Cart |
-| [6502-BIN](https://github.com/acwright/6502-BIN) | A `.bin` — raw machine code with no BASIC stub, entered at `$0800` |
+| [6502-PRG](https://github.com/AC6502/AC6502-PRG) | A `.prg` — a program in RAM, loaded and started from BASIC with `RUN` |
+| [6502-CRT](https://github.com/AC6502/AC6502-CRT) | A `.crt` — a cartridge ROM, or a banked Flash Cart |
+| [6502-BIN](https://github.com/AC6502/AC6502-BIN) | A `.bin` — raw machine code with no BASIC stub, entered at `$0800` |
 
 ## Building Programs
 
@@ -51,7 +51,7 @@ npm install -g bastok
 
 The `bastok` tool tokenizes BASIC source text into the `.prg` program images the interpreter loads and runs, and can detokenize them back to text.
 
-For more information, see the [bastok project](https://github.com/acwright/bastok).
+For more information, see the [bastok project](https://github.com/AC6502/AC6502-BASTOK).
 
 #### cffs
 
@@ -62,7 +62,7 @@ npm install -g cffs-image-tool
 
 The `cffs` tool is used to create CompactFlash disk images and add files to them. It's required for the `make cf` target.
 
-For more information, see the [cffs project](https://github.com/acwright/cffs).
+For more information, see the [cffs project](https://github.com/AC6502/AC6502-CFFS).
 
 #### 6502 CLI
 
@@ -125,13 +125,13 @@ on the documentation site.
 
 ## Related
 
-- [6502-ACE](https://github.com/acwright/6502-ACE) — the hardware, and the index of the whole family
-- [6502-BIOS](https://github.com/acwright/6502-BIOS) — the BASIC dialect these listings are written in
+- [6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
+- [6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the BASIC dialect these listings are written in
 - [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — run a listing without hardware (`make run`)
-- [6502-ASM](https://github.com/acwright/6502-ASM) — the same kind of collection for assembly language
-- [6502-C](https://github.com/acwright/6502-C) — the same kind of collection for C, built with cc65
-- [6502-PRG](https://github.com/acwright/6502-PRG) / [6502-CRT](https://github.com/acwright/6502-CRT) / [6502-BIN](https://github.com/acwright/6502-BIN) — templates for starting a program, a cartridge or a raw binary
-- [bastok](https://github.com/acwright/bastok) / [cffs](https://github.com/acwright/cffs) — the tools behind `make build` and `make cf`
+- [6502-ASM](https://github.com/AC6502/AC6502-ASM) — the same kind of collection for assembly language
+- [6502-C](https://github.com/AC6502/AC6502-C) — the same kind of collection for C, built with cc65
+- [6502-PRG](https://github.com/AC6502/AC6502-PRG) / [6502-CRT](https://github.com/AC6502/AC6502-CRT) / [6502-BIN](https://github.com/AC6502/AC6502-BIN) — templates for starting a program, a cartridge or a raw binary
+- [bastok](https://github.com/AC6502/AC6502-BASTOK) / [cffs](https://github.com/AC6502/AC6502-CFFS) — the tools behind `make build` and `make cf`
 - [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site: the BASIC guide and the printable reference cards
 
 ## License
