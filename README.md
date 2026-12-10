@@ -1,138 +1,57 @@
 AC6502-BAS
-========
+==========
 
-BASIC program listings for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems.
+BASIC program listings for the AC6502 family of homebrew 65C02 computers. Each listing is a plain-text file in a
+directory of its own, ready to type in, and `make` turns it into a program file and a CompactFlash card image.
 
-Each listing lives in its own directory as a `.txt` source file and can be
-tokenized into a `.prg` and packaged onto a CompactFlash disk image for the
-system's BASIC interpreter.
+**[Website](https://ac6502.org)** · **[Docs](https://docs.ac6502.org/crossdev/basic)** · **[The listings](#the-listings)**
 
-> 📖 **Guide:** [AC6502 Documentation](https://docs.ac6502.org/) — the user's and programmer's guide for the whole family.
-> The dialect these listings are written in is taught in [the BASIC guide](https://docs.ac6502.org/basic/).
+## The listings
 
-## What this repository is for
-
-This is where small BASIC programs for the AC6502 family live: demos, samples,
-scratchpads, tests, and listings typed in from a book to see whether they run.
-Each one is a directory with its own `.txt` source, its own Makefile and its
-own README, and the top-level `make` builds all of them.
-
-Anything larger gets a repository of its own. A game or an application has
-releases, issues and documentation of its own, and none of that fits in a
-directory next to a thirty-line listing.
-
-The same idea in the other two languages:
-
-- [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) — assembly programs
-- [AC6502-C](https://github.com/AC6502/AC6502-C) — C programs, built with cc65
-
-Those two are also where a listing goes when the interpreter turns out to be
-too slow for it, and neither starts from an empty directory. There are three
-templates for that:
-
-| Template | What it makes |
+| Listing | What it is |
 |---|---|
-| [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) | A `.prg` — a program in RAM, loaded and started from BASIC with `RUN` |
-| [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) | A `.crt` — a cartridge ROM, or a banked Flash Cart |
-| [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) | A `.bin` — raw machine code with no BASIC stub, entered at `$0800` |
+| [RKPAPSC](RKPAPSC/README.md) | Rock, Paper, Scissors against the computer, from the book *BASIC Fun* |
 
-## Building Programs
+Each listing is written in the dialect of the BASIC built into the BIOS, which
+[the BASIC guide](https://docs.ac6502.org/basic/) teaches.
 
-Each listing directory contains its own Makefile. To build a listing, navigate to its directory and use `make`.
+## Build and run
 
-### Prerequisites
-
-#### bastok
-
-Install from NPM:
-```bash
-npm install -g bastok
-```
-
-The `bastok` tool tokenizes BASIC source text into the `.prg` program images the interpreter loads and runs, and can detokenize them back to text.
-
-For more information, see the [bastok project](https://github.com/AC6502/AC6502-BASTOK).
-
-#### cffs
-
-Install from NPM:
-```bash
-npm install -g cffs-image-tool
-```
-
-The `cffs` tool is used to create CompactFlash disk images and add files to them. It's required for the `make cf` target.
-
-For more information, see the [cffs project](https://github.com/AC6502/AC6502-CFFS).
-
-#### 6502 CLI
-
-Installed via the [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) app's Settings → Command Line → Install. Required for the `make run` target.
-
-### Available Targets
-
-- `make` or `make all` - Tokenize the listing and build a CompactFlash image containing it
-- `make build` - Tokenize the listing into a `.prg`
-- `make view` - Display hexdump of the tokenized `.prg`
-- `make cf` - Create a CompactFlash image and add the `.prg` to it
-- `make run` - Launch the emulator app with the tokenized listing loaded
-- `make clean` - Remove build artifacts
-
-### Example
+The `.txt` source in each directory is a plain-text BASIC listing and can also be typed directly into the interpreter
+by hand if you'd rather not build it. To build it instead, install the tools:
 
 ```bash
-cd RKPAPSC
-make        # Tokenize the listing and build the CF image
-make view   # View the hexdump
-make run    # Launch the emulator
+npm install -g bastok cffs-image-tool
 ```
 
-## Usage
+[bastok](https://github.com/AC6502/AC6502-BASTOK) tokenizes a listing into the `.prg` the interpreter loads, and
+[cffs](https://github.com/AC6502/AC6502-CFFS) makes the CompactFlash image. `make run` needs the `6502` command,
+installed from the [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) app's Settings → Command Line →
+Install. Then, in a listing's directory:
 
-The `.txt` source in each directory is a plain-text BASIC listing and can also be typed directly into the interpreter by hand if you'd rather not build it. Program listings load at `$0800`, matching the system's `PROGRAM_START`.
+```bash
+make            # tokenize the listing, and build a CompactFlash image holding it
+make build      # tokenize it into a .prg only
+make view       # show the .prg as a hexdump
+make run        # run it in the emulator
+make clean      # remove what make built
+```
 
-## Contributing
+On the machine, put the `.prg` on the CompactFlash card and type `LOAD "RKPAPSC.PRG"`, then `RUN`. Program listings
+load at `$0800`, matching the system's `PROGRAM_START`.
 
-A listing here is a directory: the top-level Makefile picks up anything with a
-`Makefile` in it, so adding one is the whole of the mechanism.
+## More in this repository
 
-1. **Name the directory after the program**, in the upper case the machine
-   shows it in: `RKPAPSC`. The `.txt` source and the `.prg` it tokenizes to
-   take the same name.
-2. **Keep the name to 8.3.** CompactFlash directory entries are 8.3, so the
-   name that goes onto the image is at most eight characters plus `.PRG`. The
-   Makefile keeps it in its own `EIGHTTHREE` variable, which is there for the
-   case where the directory name is longer and the on-disk name has to be an
-   abbreviation of it.
-3. **Copy the nearest existing Makefile** and change those two names. Every
-   directory answers `make`, `make build`, `make view`, `make cf`, `make run`
-   and `make clean`.
-4. **Write the listing the way you would type it in** — line numbers, the
-   dialect's own keywords, plain text. `bastok` tokenizes it, and anything it
-   refuses is a line the interpreter would have refused too. The
-   [BASIC guide](https://docs.ac6502.org/basic/) is what the
-   dialect actually is.
-5. **Write a README for the directory** — what the program does, where it came
-   from if you did not write it, and anything it needs beyond a bare machine.
-   See [RKPAPSC](RKPAPSC/README.md) for the shape.
-6. **Commit the `.txt` and the `.prg`**, so a reader can see both without
-   installing anything. The CompactFlash image is in `.gitignore`; `make cf`
-   rebuilds it.
+- **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md):** adding a listing of your own.
 
-Then open a pull request. If the program turned into something with a life of
-its own while you were writing it, give it a repository of its own instead and
-[add it to the software list](https://docs.ac6502.org/software/)
-on the documentation site.
+[AC6502-ASM](https://github.com/AC6502/AC6502-ASM) and [AC6502-C](https://github.com/AC6502/AC6502-C) are the same
+kind of collection for assembly and for C, and where a listing goes when the interpreter turns out to be too slow for
+it. Three templates start a program there: [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) for a program loaded
+from BASIC, [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) for a cartridge or a Flash Cart, and
+[AC6502-BIN](https://github.com/AC6502/AC6502-BIN) for raw machine code with no BASIC stub.
 
-## Related
-
-- [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
-- [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the BASIC dialect these listings are written in
-- [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) — run a listing without hardware (`make run`)
-- [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) — the same kind of collection for assembly language
-- [AC6502-C](https://github.com/AC6502/AC6502-C) — the same kind of collection for C, built with cc65
-- [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) / [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) / [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) — templates for starting a program, a cartridge or a raw binary
-- [bastok](https://github.com/AC6502/AC6502-BASTOK) / [cffs](https://github.com/AC6502/AC6502-CFFS) — the tools behind `make build` and `make cf`
-- [AC6502-DOCS](https://github.com/AC6502/AC6502-DOCS) — the documentation site: the BASIC guide and the printable reference cards
+AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org) and
+[the family in the docs](https://docs.ac6502.org/family/).
 
 ## License
 
