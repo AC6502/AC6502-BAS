@@ -42,7 +42,7 @@ load at `$0800`, matching the system's `PROGRAM_START`.
 
 ## More in this repository
 
-- **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md):** adding a listing of your own.
+- **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md):** adding a listing of your own, and the checks before sending it.
 
 [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) and [AC6502-C](https://github.com/AC6502/AC6502-C) are the same
 kind of collection for assembly and for C, and where a listing goes when the interpreter turns out to be too slow for

@@ -1,4 +1,14 @@
-# Adding a listing
+# Contributing
+
+For anyone changing this repository's files. To build or run a listing, the [README](../README.md) is all you need.
+
+## What you need
+
+- [bastok](https://github.com/AC6502/AC6502-BASTOK) and [cffs](https://github.com/AC6502/AC6502-CFFS):
+  `npm install -g bastok cffs-image-tool`.
+- The `6502` command, for `make run`: [Build and run](../README.md#build-and-run) says where it comes from.
+
+## Adding a listing
 
 A listing here is a directory: the top-level Makefile picks up anything with a
 `Makefile` in it, so adding one is the whole of the mechanism.
@@ -26,7 +36,22 @@ A listing here is a directory: the top-level Makefile picks up anything with a
    installing anything. The CompactFlash image is in `.gitignore`; `make cf`
    rebuilds it.
 
-Then open a pull request. If the program turned into something with a life of
-its own while you were writing it, give it a repository of its own instead and
-[add it to the software list](https://docs.ac6502.org/software/)
-on the documentation site.
+## Files you don't edit by hand
+
+Each listing's `.prg` is made from its `.txt` by `make build`. Change the `.txt` and rebuild.
+
+## Checks
+
+- **`make`** at the top level tokenizes every listing. A line `bastok` refuses fails the build.
+- **`make run`** in a listing's directory runs it in the emulator.
+
+## Conventions
+
+- **Commit what the source builds:** the `.txt` and its `.prg`. The `.img` is ignored.
+- US English, and the names: AC6502 (the family), A.C. Wright (the author), A.C. Wright Design (the copyright holder).
+
+## Sending a change
+
+Open a pull request, one listing per request. If the program turned into something with a life of its own while you
+were writing it, give it a repository of its own instead and
+[add it to the software list](https://docs.ac6502.org/software/) on the documentation site.
