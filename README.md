@@ -13,7 +13,7 @@ directory of its own, ready to type in, and `make` turns it into a program file 
 | [RKPAPSC](RKPAPSC/README.md) | Rock, Paper, Scissors against the computer, from the book *BASIC Fun* |
 
 Each listing is written in the dialect of the BASIC built into the BIOS, which
-[the BASIC guide](https://docs.ac6502.org/basic/) teaches.
+[the BASIC guide](https://docs.ac6502.org/basic) teaches.
 
 ## Build and run
 
@@ -50,8 +50,7 @@ it. Three templates start a program there: [AC6502-PRG](https://github.com/AC650
 from BASIC, [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) for a cartridge or a Flash Cart, and
 [AC6502-BIN](https://github.com/AC6502/AC6502-BIN) for raw machine code with no BASIC stub.
 
-AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org) and
-[the family in the docs](https://docs.ac6502.org/family/).
+AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org).
 
 ## License
 

@@ -27,7 +27,7 @@ A listing here is a directory: the top-level Makefile picks up anything with a
 4. **Write the listing the way you would type it in** — line numbers, the
    dialect's own keywords, plain text. `bastok` tokenizes it, and anything it
    refuses is a line the interpreter would have refused too. The
-   [BASIC guide](https://docs.ac6502.org/basic/) is what the
+   [BASIC guide](https://docs.ac6502.org/basic) is what the
    dialect actually is.
 5. **Write a README for the directory** — what the program does, where it came
    from if you did not write it, and anything it needs beyond a bare machine.
@@ -54,4 +54,4 @@ Each listing's `.prg` is made from its `.txt` by `make build`. Change the `.txt`
 
 Open a pull request, one listing per request. If the program turned into something with a life of its own while you
 were writing it, give it a repository of its own instead and
-[add it to the software list](https://docs.ac6502.org/software/) on the documentation site.
+[add it to the software list](https://docs.ac6502.org/software) on the documentation site.
